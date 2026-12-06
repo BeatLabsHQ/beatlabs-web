@@ -111,7 +111,7 @@ export const products: AppProduct[] = [
       { id: '03', title: 'Near you, really.', desc: 'Pick a city or drop a pin, then a radius from 1 to 200 km. Browse as a list or on the map, and save the searches you care about.' },
       { id: '04', title: 'Offers and bids, one tap.', desc: 'On negotiable listings you send an offer with a button; the seller accepts, counters or declines. Auctions take bids until the deadline. No numbers buried in messages.' },
       { id: '05', title: 'Chats and groups.', desc: 'Real-time messages with read receipts: send photos, a nearby place to meet and schedule the pickup. Join moderated groups for your area or your interests, share your listings there and get a notice when someone replies.' },
-      { id: '06', title: 'Trust built in.', desc: 'Public profiles with ratings from completed sales, follow the sellers you like, and report or block any user or listing at any time.' },
+      { id: '06', title: 'Trust built in.', desc: 'Public profiles with ratings from completed sales and badges that show what each member has done, follow the sellers you like, and report or block any user or listing at any time.' },
     ],
     howItWorks: [
       { step: '01', title: 'Discover', desc: 'Browse what’s for sale around you by category, search, price and distance — in a list or on the map. No account needed to look.' },
@@ -125,6 +125,7 @@ export const products: AppProduct[] = [
       { q: 'What are Groups?', a: 'Moderated group chats for an area or an interest — a neighbourhood, photography, cars, families. Join one, ask and answer, and share your listings with people who care. Every group has clear rules and its own admins.' },
       { q: 'How do I contact a seller?', a: 'Through the built-in real-time chat. Offers and bids are one-tap buttons; the chat is for arranging the handover — photos, a meeting point, a scheduled pickup.' },
       { q: 'Is Nibango free?', a: 'Yes. Browsing, listing and chatting are free. Promoting a listing for more visibility is optional.' },
+      { q: 'Can businesses advertise?', a: 'Yes. An ad can reach whole countries, chosen cities or an area around a point, and its results show people reached, views, taps and contacts day by day. Days with very few people are not broken down, to protect their privacy.' },
       { q: 'Where is it available?', a: 'On iPhone (App Store), Android (Google Play) and the web at nibango.com, in 17 languages, in any city.' },
     ],
     docs: [

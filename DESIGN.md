@@ -70,8 +70,8 @@ typography:
     fontWeight: 400
     lineHeight: "18px"
 spacing:
-  sq-card: "43.25px"   # reach of the traced corner on cards
-  sq-panel: "60.55px"  # the same trace ×1.4 on showcase, banner, screens, closing band, dialog
+  sq-card: "43px"   # reach of the traced corner on cards
+  sq-panel: "61px"  # the same trace ×1.4 on showcase, banner, screens, closing band, dialog
   sq-btn: "24px"       # buttons and small tiles (scaled to fit half their height)
   radius-pill: "50px"
   gap-card: "16px"
@@ -94,7 +94,7 @@ spacing:
 **Key characteristics**
 - Two greys and black on white. `gray` is every panel and card; `gray-2` is every rule and outline; `text` is prose, `ink` is headings and buttons, `mute` is descriptors and labels.
 - One family, two cuts. Fixel Display (500 for h2, 600 for h1) and Fixel Text (400/500/600/700) for everything else. No mono, no uppercase.
-- Corners are the traced card corner (approved 2026-11-23, spec in `~/.claude/design/squircle-corners.md`): the straight edge starts to bend 43.25px before the corner with a long soft tail. It is drawn as a CSS mask (four corner SVGs + two bands, `--corner-tl…br`), at 43.25px reach on cards, 60.55px on the big panels and 24px on buttons and small tiles; pills stay 50px. No shadows on surfaces; the only shadows sit under app icons (`0 12px 28px rgba(0,0,0,.12)` on tiles, `0 24px 48px rgba(0,0,0,.16)` on the showcase icon) and under the progress ring.
+- Corners are the traced card corner (approved 2026-11-23, spec in `~/.claude/design/squircle-corners.md`): the straight edge starts to bend ~43px before the corner with a long soft tail. It is drawn as a CSS mask (four corner SVGs + two bands, `--corner-tl…br`), at 43px reach on cards, 61px on the big panels (whole pixels: a fractional tile is rounded by the browser and leaves a ~1.5px step where the corner meets the straight edge) and 24px on buttons and small tiles; pills stay 50px. No shadows on surfaces; the only shadows sit under app icons (`0 12px 28px rgba(0,0,0,.12)` on tiles, `0 24px 48px rgba(0,0,0,.16)` on the showcase icon) and under the progress ring.
 - Buttons are black (`.btn`, 16px/20px, padding 16/22, traced corner at 24px) with the icon on the right and `justify-content: space-between`; the white variant sits on grey panels, and on white it gains a 1px `gray-2` line drawn as a masked ring (the element is `gray-2`, a white `::before` sits 1px inside), turning ink on hover. On the black closing band every button is white. Lime is reserved for the recommended plan.
 - Links inside cards are underlined "Read more ↗" in `mute`, turning `ink` on hover.
 - Section heads are centred: h2 then a `mute` label, `section` of air above, 48px below.
@@ -126,13 +126,15 @@ spacing:
 
 **Bar** (`.rec`) — sticky, 72px, logotype left (`/logo-black.png` at 30px), links (`Apps · Studios · Company`) and a mail-icon Contact right. As the page scrolls the bar interpolates from white to black over the first 360px (`--bar`, smoothstepped, written by `ScrollChrome`): background and text via `color-mix`, height 72→60, a soft shadow fades in, and the logotype cross-fades to its white cut (`/logo.png`). ≤640px the links collapse into an `Index` button that opens a white sheet (`.index-sheet`).
 
-**Showcase** (`.showcase`) — the hero: a big grey panel with one product per slide (`.slide`: 240px icon left in a 360px column, name/tagline/one-liner/status pill/two buttons right), round white prev/next arrows, a row of 28px icon labels (`.dots`, active one on a white 12px tile at 1.15×), and a centred dot/dash indicator (`.pips`, 6px dots, the active one a 28px black dash). Radio-driven (`#s0…#s3`), so it works without JS; `Autoplay` advances it every 5s and pauses on hover, focus or a hidden tab. The ficha uses `.showcase--static` for the same panel without controls.
+**Home hero** (`.hero-home`) — a big grey panel, two columns: an eyebrow (`beatLabs · Design & engineering lab · Dubai`), the h1 at clamp(32px, 3.3vw, 46px) saying what beatLabs does in one line (own apps first, the studios' client work second), a body line, a black "See the apps" and a white "Our studios" button; right, one framed iPhone (`PhoneSlider`) cross-fading through real captures — app screens from the fichas and the studios' live sites — with a caption (name · app / studio website) and the same dot/dash indicator as the showcase. Under it, **Facts** (`.facts`): four checkable numbers in a row with hairline separators (live apps, platforms, most languages, since), computed from the portfolio by `lib/facts.ts`.
+
+**Showcase** (`.showcase`) — the apps carousel under the hero: a big grey panel with one product per slide (`.slide`: 240px icon left in a 360px column, name/tagline/one-liner/status pill/two buttons right), round white prev/next arrows, a row of 28px icon labels (`.dots`, active one on a white 12px tile at 1.15×), and a centred dot/dash indicator (`.pips`, 6px dots, the active one a 28px black dash). Radio-driven (`#s0…#s3`), so it works without JS; `Autoplay` advances it every 5s and pauses on hover, focus or a hidden tab. The ficha uses `.showcase--static` for the same panel without controls.
 
 **Product tile** (`.cell.card-app`) — `gray`, min 320px: name + descriptor top-left, status pill top-right, the 112px icon centred with a soft shadow, a two-line clamped one-liner, "Read more ↗". Dev apps: white with a `gray-2` outline, a grey placeholder square, no link. Studios use the same tile with their real mark.
 
 **Banner** (`.banner`) — big panel, two columns, ≥520px: the founder photo cover-fit left, the graphite field right with h2, a check-list of the studios and a white button.
 
-**Bands** (`.band`) — full-bleed `gray` sections holding centred copy (`.mission`) or the link cards (`.links`: white cards with the real icon and an underlined domain).
+**Bands** (`.band`) — full-bleed `gray` sections holding the link cards (`.links`: white cards with the real icon and an underlined domain).
 
 **Black cards** (`.cell--black`) — facts: legal name, licence, founder. White h4, 70% white label.
 

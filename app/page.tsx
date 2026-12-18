@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { ArrowIcon, Btn, ChevronIcon, Head, MailIcon, Shell } from '@/components/chrome'
 import { AppCell, STATUS } from '@/components/cells'
 import { Autoplay } from '@/components/autoplay'
-import { company, devProducts, publishedProducts, studios } from '@/data/portfolio'
+import { PhoneSlider, type PhoneSlide } from '@/components/phone-slider'
+import { company, devProducts, products, publishedProducts, studios } from '@/data/portfolio'
 import { domainOf, storeLinks } from '@/lib/ctas'
+import { homeFacts } from '@/lib/facts'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://beatlabs.ae' },
@@ -38,9 +40,40 @@ export default function Home() {
     ...ordered.filter(p => p.siteUrl).map(p => ({ href: p.siteUrl!, label: p.siteUrl!.replace('https://', '').split('/')[0], icon: p.icon })),
     ...studios.map(s => ({ href: s.url, label: s.url.replace('https://', ''), icon: s.icon, mark: s.mark })),
   ]
+  const app = (slug: string): PhoneSlide[] => {
+    const p = publishedProducts.find(x => x.slug === slug)
+    return p?.screens?.[0] ? [{ src: p.screens[0], name: p.displayName, kind: 'app', href: `/apps/${p.slug}` }] : []
+  }
+  // Real captures only: the app screens from the fichas, the studios' live sites (public/hero, see PROVENANCE.md).
+  const phone: PhoneSlide[] = [
+    ...app('nibango'),
+    ...app('blab'),
+    { src: '/hero/truelove-web.webp', name: studios[0].name, kind: 'studio website', href: studios[0].url, external: true },
+    ...app('curb'),
+    ...app('raved'),
+    { src: '/hero/estrela-web.webp', name: studios[1].name, kind: 'studio website', href: studios[1].url, external: true },
+  ]
+  const facts = homeFacts(products, company.brandSince)
   return (
     <Shell current="home">
-      <h1 className="lead">beatLabs is a design lab in Dubai. <span>Ideas, designed and built.</span></h1>
+      {/* HERO: what beatLabs does in one line, and one phone cycling through the real work */}
+      <section className="hero-home" aria-label="beatLabs">
+        <div className="copy">
+          <p className="eyebrow">beatLabs · Design &amp; engineering lab · Dubai</p>
+          <h1 className="h1">We design and engineer digital products. Our own, and yours.</h1>
+          <p className="body">Native iOS and Android apps of our own, designed, engineered and run in-house — and two studios for client work, {studios[0].name} and {studios[1].name}.</p>
+          <div className="actions">
+            <Btn href="/apps" black>See the apps</Btn>
+            <Btn href="/studios" arrow={false}>Our studios</Btn>
+          </div>
+        </div>
+        <PhoneSlider slides={phone} />
+      </section>
+
+      {/* PROOF: checkable numbers, computed from the portfolio */}
+      <ul className="facts" aria-label="beatLabs in numbers">
+        {facts.map(f => <li key={f.label}><b>{f.value}</b><span>{f.label}</span></li>)}
+      </ul>
 
       {/* SHOWCASE: one product at a time, the icons below switch it (radio-driven, no JS) */}
       <section className="showcase" aria-label="Featured apps">
@@ -113,16 +146,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MISSION BAND */}
-      <div className="band" style={{ marginTop: 'var(--section)' }}>
-        <div className="mission">
-          <h2 className="h2">Ideas, designed and built.</h2>
-          <p className="body">{company.mission[0]} {company.mission[1]} {company.mission[2]}</p>
-        </div>
-      </div>
-
       {/* FIND US */}
-      <div className="band links" style={{ paddingTop: 0 }}>
+      <div className="band links" style={{ marginTop: 'var(--section)' }}>
         <div>
           <div className="head" style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
             <h2 className="h2">Find us across the internet</h2>
@@ -144,14 +169,6 @@ export default function Home() {
           </section>
         </div>
       </div>
-
-      {/* THE COMPANY: black fact cards */}
-      <Head title="The company" />
-      <section className="cells cells--3" aria-label="Company facts">
-        <div className="cell cell--black"><span className="h4" style={{ color: '#fff' }}>{company.legalName}</span><span className="label">beatLabs since {company.brandSince} ({company.brandOrigin}) · UAE entity registered {company.founded}</span></div>
-        <div className="cell cell--black"><span className="h4" style={{ color: '#fff' }}>Licence {company.license}</span><span className="label">{company.zone}, UAE · {company.form}</span></div>
-        <div className="cell cell--black"><span className="h4" style={{ color: '#fff' }}>{company.founder.name}</span><span className="label">{company.founder.role} · {company.city}</span></div>
-      </section>
 
       {/* SUPPORT */}
       <section className="support" aria-label="Contact">

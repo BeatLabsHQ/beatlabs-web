@@ -267,7 +267,7 @@ export const products: AppProduct[] = [
     oneLiner: 'A small social network for saying what you think, in worlds of people who share your interests. Need a spark? There’s one daily challenge for everyone.',
     tagline: 'Say what you think. Talk with people who share your interests.',
     highlight: 'Say what you think.',
-    lede: 'Twenty-eight worlds, each with its own people. Post with up to four photos or videos, stickers, a GIF, a link, a poll or your latest workout, and pick a tone if you like. Six reactions that say something, and no algorithm deciding what you see. Stuck for words? There’s one daily challenge for everyone.',
+    lede: 'Twenty-eight worlds, each with its own people. Post with up to four photos or videos, stickers, a GIF, a link, a poll or your latest workout, and pick a tone if you like. Six reactions that say something, and no algorithm deciding what you see. Stuck for words? There’s one daily challenge for everyone, and three tiny daily games: Duel, Am I weird? and Guess the crowd.',
     siteUrl: 'https://blab.day',
     icon: '/apps/blab-icon.png',
     screens: ['/apps/blab-screen-1.png', '/apps/blab-screen-2.png', '/apps/blab-screen-3.png'],
@@ -280,7 +280,7 @@ export const products: AppProduct[] = [
       { value: '13', label: 'Languages' },
     ],
     features: [
-      { id: '01', title: 'A challenge a day.', desc: 'Every day the app proposes one question for all of BLAB. Never stare at an empty box again — and you can always post freely too.' },
+      { id: '01', title: 'A challenge and three games a day.', desc: 'Every day the app proposes one question for all of BLAB, plus three tiny games: Duel (pick the better of two answers), Am I weird? (five yes/no questions) and Guess the crowd. Never stare at an empty box again — and you can always post freely too.' },
       { id: '02', title: '5 modes.', desc: 'Confession, roast, unpopular opinion, idea, advice. Pick one if you like, so everyone knows how to read you.' },
       { id: '03', title: '28 worlds.', desc: 'Developers, photography, music & DJs, fitness, startups, food, travel, pets, money, work, daily life and more. No joining: a world is just where you post.' },
       { id: '04', title: 'Reactions that mean something.', desc: '❤️ Like, 😂 LOL, 🙌 That’s me, 💥 Brutal, 🛠️ Useful, 🔖 Saved. Reactions you give yourself never count.' },
